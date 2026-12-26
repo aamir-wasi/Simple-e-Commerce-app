@@ -1,0 +1,36 @@
+@if (order(); as order) {
+  <div class="card shop-card empty-state mx-auto" style="max-width: 34rem">
+    <svg
+      class="mx-auto mb-3 text-success"
+      width="72"
+      height="72"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="11" fill="currentColor" />
+      <path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" />
+    </svg>
+    <h1 class="h3 fw-bold">Order Placed Successfully!</h1>
+    <p>Thank you for your order.</p>
+    <dl class="row justify-content-center mb-3">
+      <dt class="col-6 text-end">Order Reference</dt>
+      <dd class="col-6 text-start">{{ order.reference }}</dd>
+      <dt class="col-6 text-end">Customer</dt>
+      <dd class="col-6 text-start text-break">{{ order.customerName }}</dd>
+      <dt class="col-6 text-end">Order total</dt>
+      <dd class="col-6 text-start">{{ order.total | currency }}</dd>
+    </dl>
+    <p class="small text-body-secondary">
+      This is a demo order. No actual purchase or payment has been processed.
+    </p>
+    <div>
+      <a class="btn btn-primary" routerLink="/products">Continue Shopping</a>
+    </div>
+  </div>
+} @else {
+  <div class="empty-state">
+    <h1 class="h3">No order to show</h1>
+    <p class="text-body-secondary">You haven't placed a demo order yet.</p>
+    <a class="btn btn-primary" routerLink="/products">Continue Shopping</a>
+  </div>
+}

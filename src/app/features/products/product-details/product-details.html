@@ -1,0 +1,43 @@
+@if (product(); as item) {
+  <a class="d-inline-block mb-3 text-decoration-none" routerLink="/products">
+    &larr; Back to products
+  </a>
+
+  <div class="row g-4 g-lg-5">
+    <div class="col-md-6">
+      <img class="product-image rounded-4 border" [src]="item.imageUrl" [alt]="item.name" />
+    </div>
+    <div class="col-md-6">
+      <h1 class="page-title">{{ item.name }}</h1>
+      <p class="fs-3 fw-bold">{{ item.price | currency }}</p>
+      <p class="text-body-secondary">{{ item.description }}</p>
+
+      <p class="form-label fw-semibold mt-4 mb-2">Quantity</p>
+      <div class="d-flex flex-wrap gap-3">
+        <app-quantity-selector
+          label="Quantity"
+          [value]="quantity()"
+          [max]="maxQuantity"
+          (valueChange)="quantity.set($event)"
+        />
+        <button type="button" class="btn btn-primary px-4" (click)="addToCart(item.id, item.name)">
+          Add to Cart
+        </button>
+      </div>
+
+      <div role="status" aria-live="polite">
+        @if (message()) {
+          <div class="alert alert-success mt-3">
+            {{ message() }} <a class="alert-link" routerLink="/cart">View cart</a>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="empty-state">
+    <h1 class="h3">Product not found</h1>
+    <p class="text-body-secondary">Sorry, we couldn't find the product you were looking for.</p>
+    <a class="btn btn-primary" routerLink="/products">Browse products</a>
+  </div>
+}

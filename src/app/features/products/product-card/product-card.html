@@ -1,0 +1,14 @@
+<article class="card shop-card h-100">
+  <img class="product-image card-img-top" [src]="product().imageUrl" [alt]="product().name" />
+  <div class="card-body d-flex flex-column">
+    <h2 class="h6 fw-bold mb-1">{{ product().name }}</h2>
+    <p class="description small text-body-secondary">{{ product().description }}</p>
+    <p class="fs-5 fw-bold mt-auto mb-3">{{ product().price | currency }}</p>
+    <div class="d-grid gap-2">
+      <a class="btn btn-outline-primary" [routerLink]="['/products', product().id]">View Details</a>
+      <button type="button" class="btn btn-primary" (click)="addToCart.emit(product())">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+</article>

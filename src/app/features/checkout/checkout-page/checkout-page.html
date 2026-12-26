@@ -1,0 +1,118 @@
+<h1 class="page-title mb-3">Checkout</h1>
+
+@if (placing()) {
+  <p role="status">Placing your demo order&hellip;</p>
+} @else if (cart.lines().length) {
+  <div class="alert alert-info">
+    This is a simulated checkout. No payment is taken and nothing is sent to a server.
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <form class="card shop-card p-4" [formGroup]="form" (ngSubmit)="placeOrder()" novalidate>
+        <h2 class="h5 fw-bold mb-3">Your details</h2>
+
+        <div class="mb-3">
+          <label class="form-label" for="fullName">Full Name</label>
+          <input
+            id="fullName"
+            type="text"
+            class="form-control"
+            formControlName="fullName"
+            autocomplete="name"
+            [class.is-invalid]="showError('fullName')"
+            [attr.aria-invalid]="showError('fullName')"
+            aria-describedby="fullName-error"
+          />
+          @if (showError('fullName')) {
+            <div class="invalid-feedback" id="fullName-error">Full name is required.</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            class="form-control"
+            formControlName="email"
+            autocomplete="email"
+            [class.is-invalid]="showError('email')"
+            [attr.aria-invalid]="showError('email')"
+            aria-describedby="email-error"
+          />
+          @if (showError('email')) {
+            <div class="invalid-feedback" id="email-error">
+              {{
+                form.controls.email.hasError('required')
+                  ? 'Email is required.'
+                  : 'Enter a valid email address.'
+              }}
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="phone">Phone Number</label>
+          <input
+            id="phone"
+            type="tel"
+            class="form-control"
+            formControlName="phone"
+            autocomplete="tel"
+            [class.is-invalid]="showError('phone')"
+            [attr.aria-invalid]="showError('phone')"
+            aria-describedby="phone-error"
+          />
+          @if (showError('phone')) {
+            <div class="invalid-feedback" id="phone-error">Phone number is required.</div>
+          }
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" for="address">Delivery Address</label>
+          <textarea
+            id="address"
+            rows="3"
+            class="form-control"
+            formControlName="address"
+            autocomplete="street-address"
+            [class.is-invalid]="showError('address')"
+            [attr.aria-invalid]="showError('address')"
+            aria-describedby="address-error"
+          ></textarea>
+          @if (showError('address')) {
+            <div class="invalid-feedback" id="address-error">Delivery address is required.</div>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg">Place Order</button>
+      </form>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card shop-card p-4">
+        <h2 class="h5 fw-bold mb-3">Order summary</h2>
+        <ul class="list-unstyled mb-0">
+          @for (line of cart.lines(); track line.product.id) {
+            <li class="d-flex justify-content-between gap-3 mb-2">
+              <span>{{ line.product.name }} &times; {{ line.quantity }}</span>
+              <span>{{ line.subtotal | currency }}</span>
+            </li>
+          }
+        </ul>
+        <hr />
+        <div class="d-flex justify-content-between fs-5 fw-bold">
+          <span>Grand total</span><span>{{ cart.total() | currency }}</span>
+        </div>
+        <a class="mt-3 text-decoration-none" routerLink="/cart">Edit cart</a>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="empty-state">
+    <h2 class="h4">Your cart is empty</h2>
+    <p class="text-body-secondary">Add a product before checking out.</p>
+    <a class="btn btn-primary" routerLink="/products">Continue Shopping</a>
+  </div>
+}

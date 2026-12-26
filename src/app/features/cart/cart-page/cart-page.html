@@ -1,0 +1,67 @@
+<h1 class="page-title mb-4">Shopping Cart</h1>
+
+@if (cart.lines().length) {
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <ul class="list-unstyled d-grid gap-3 mb-0">
+        @for (line of cart.lines(); track line.product.id) {
+          <li class="card shop-card line">
+            <img class="line__image" [src]="line.product.imageUrl" [alt]="line.product.name" />
+            <div class="line__info">
+              <a class="fw-bold" [routerLink]="['/products', line.product.id]">
+                {{ line.product.name }}
+              </a>
+              <div class="small text-body-secondary">{{ line.product.price | currency }} each</div>
+            </div>
+            <!-- A minimum of 0 lets the minus button remove the last unit. -->
+            <app-quantity-selector
+              class="line__quantity"
+              [label]="'Quantity of ' + line.product.name"
+              [value]="line.quantity"
+              [min]="0"
+              [max]="maxQuantity"
+              (valueChange)="cart.setQuantity(line.product.id, $event)"
+            />
+            <div class="line__subtotal">
+              <div class="fw-bold">{{ line.subtotal | currency }}</div>
+              <button
+                type="button"
+                class="btn btn-link btn-sm text-danger p-0"
+                [attr.aria-label]="'Remove ' + line.product.name"
+                (click)="cart.remove(line.product.id)"
+              >
+                Remove
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card shop-card p-4">
+        <h2 class="h5 fw-bold">Summary</h2>
+        <div class="d-flex justify-content-between text-body-secondary">
+          <span>Items</span><span>{{ cart.itemCount() }}</span>
+        </div>
+        <hr />
+        <div class="d-flex justify-content-between fs-5 fw-bold mb-3">
+          <span>Total</span><span>{{ cart.total() | currency }}</span>
+        </div>
+        <div class="d-grid gap-2">
+          <a class="btn btn-primary" routerLink="/checkout">Proceed to Checkout</a>
+          <a class="btn btn-outline-secondary" routerLink="/products">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="empty-state">
+    <h2 class="h4">Your cart is empty</h2>
+    <p class="text-body-secondary">Add a product to get started.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      <a class="btn btn-primary" routerLink="/products">Continue Shopping</a>
+      <button type="button" class="btn btn-outline-secondary" disabled>Proceed to Checkout</button>
+    </div>
+  </div>
+}

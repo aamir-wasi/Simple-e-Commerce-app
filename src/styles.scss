@@ -1,0 +1,66 @@
+:root {
+  --shop-primary: #4338ca;
+  --shop-primary-dark: #3730a3;
+  --shop-primary-soft: #eef2ff;
+  --shop-text: #0f172a;
+  --shop-muted: #526077;
+  --shop-border: #e2e8f0;
+  --bs-primary: #4338ca;
+  --bs-primary-rgb: 67, 56, 202;
+  --bs-link-color-rgb: 67, 56, 202;
+  --bs-link-hover-color-rgb: 55, 48, 163;
+  --bs-body-color: var(--shop-text);
+}
+
+body {
+  background-color: #f8fafc;
+}
+
+.btn {
+  --bs-btn-border-radius: 0.6rem;
+  font-weight: 600;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--shop-primary);
+  --bs-btn-border-color: var(--shop-primary);
+  --bs-btn-hover-bg: var(--shop-primary-dark);
+  --bs-btn-hover-border-color: var(--shop-primary-dark);
+  --bs-btn-active-bg: var(--shop-primary-dark);
+  --bs-btn-active-border-color: var(--shop-primary-dark);
+  --bs-btn-disabled-bg: var(--shop-primary);
+  --bs-btn-disabled-border-color: var(--shop-primary);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--shop-primary);
+  --bs-btn-border-color: var(--shop-primary);
+  --bs-btn-hover-bg: var(--shop-primary);
+  --bs-btn-hover-border-color: var(--shop-primary);
+  --bs-btn-active-bg: var(--shop-primary-dark);
+  --bs-btn-active-border-color: var(--shop-primary-dark);
+}
+
+.page-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+}
+
+.shop-card {
+  border-color: var(--shop-border);
+  border-radius: 1rem;
+  box-shadow: 0 0.125rem 0.5rem rgb(15 23 42 / 5%);
+}
+
+.product-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.empty-state {
+  padding: 3rem 1.25rem;
+  text-align: center;
+}

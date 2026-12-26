@@ -1,0 +1,17 @@
+.quantity {
+  width: 9rem;
+  flex-wrap: nowrap;
+
+  .btn {
+    width: 2.5rem;
+  }
+
+  input {
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+    }
+  }
+}

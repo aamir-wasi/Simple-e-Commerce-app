@@ -1,0 +1,16 @@
+<h1 class="page-title">Products</h1>
+<p class="text-body-secondary mb-4">Simple essentials for work and everyday life.</p>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+  @for (product of products; track product.id) {
+    <div class="col">
+      <app-product-card [product]="product" (addToCart)="add($event)" />
+    </div>
+  }
+</div>
+
+<div class="toast-area" role="status" aria-live="polite">
+  @if (message()) {
+    <div class="alert alert-success shadow mb-0">{{ message() }}</div>
+  }
+</div>

@@ -1,0 +1,32 @@
+<div class="input-group quantity" role="group" [attr.aria-label]="label()">
+  <button
+    type="button"
+    class="btn btn-outline-secondary"
+    aria-label="Decrease quantity"
+    [disabled]="value() <= min()"
+    (click)="step(-1)"
+  >
+    &minus;
+  </button>
+  <input
+    #field
+    type="number"
+    inputmode="numeric"
+    class="form-control text-center"
+    [attr.aria-label]="label()"
+    [min]="min()"
+    [max]="max()"
+    step="1"
+    [value]="value()"
+    (change)="commit(field)"
+  />
+  <button
+    type="button"
+    class="btn btn-outline-secondary"
+    aria-label="Increase quantity"
+    [disabled]="value() >= max()"
+    (click)="step(1)"
+  >
+    +
+  </button>
+</div>
